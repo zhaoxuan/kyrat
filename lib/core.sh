@@ -13,7 +13,7 @@ GUNZIP=gunzip
 GZIP=gzip
 SSH=ssh
 # PATH needs to be updated since GNU Coreutils is required in OSX environments
-GNUBIN="/usr/local/opt/coreutils/libexec/gnubin"
+GNUBIN="/opt/homebrew/opt/coreutils/libexec/gnubin"
 
 NOT_EXISTING_COMMAND=111
 NO_WRITABLE_DIRECTORY=112
@@ -185,11 +185,11 @@ EOF
     fi
 
     $CAT <<EOF
-echo "${bashrc_script}" | $BASE64 -di | $GUNZIP >> "\${kyrat_home}/bashrc";
-echo "${zshrc_script}" | $BASE64 -di | $GUNZIP >> "\${kyrat_home}/.zshrc";
-echo "${inputrc_script}" | $BASE64 -di | $GUNZIP > "\${kyrat_home}/inputrc";
-echo "${vimrc_script}" | $BASE64 -di | $GUNZIP > "\${kyrat_home}/vimrc";
-echo "${tmux_conf}" | $BASE64 -di | $GUNZIP > "\${kyrat_home}/tmux.conf";
+echo "${bashrc_script}" | $BASE64 -d | $GUNZIP >> "\${kyrat_home}/bashrc";
+echo "${zshrc_script}" | $BASE64 -d | $GUNZIP >> "\${kyrat_home}/.zshrc";
+echo "${inputrc_script}" | $BASE64 -d | $GUNZIP > "\${kyrat_home}/inputrc";
+echo "${vimrc_script}" | $BASE64 -d | $GUNZIP > "\${kyrat_home}/vimrc";
+echo "${tmux_conf}" | $BASE64 -d | $GUNZIP > "\${kyrat_home}/tmux.conf";
 VIMINIT="let \\\$MYVIMRC=\\"\${kyrat_home}/vimrc\\" | source \\\$MYVIMRC" INPUTRC="\${kyrat_home}/inputrc" TMUX_CONF="\${kyrat_home}/tmux.conf" KYRAT_HOME="\${kyrat_home}" ZDOTDIR="\${kyrat_home}" ${KYRAT_SHELL_CMD} ${commands_opt};
 EOF
 }

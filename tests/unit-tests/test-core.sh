@@ -178,6 +178,14 @@ function test_get_remote_command(){
     echo "zshrc" > $KYRAT_HOME/zshrc
     echo "tmux.conf" > $KYRAT_HOME/tmux.conf
 
+    base64_stdin(){
+        # macOS 的 -i 需要文件名，不能用来忽略无效字符。
+        [[ $# -eq 0 || ( $# -eq 1 && $1 == -d ) ]] || return 64
+        command base64 "$@"
+    }
+    BASE64=base64_stdin
+    GNUBIN=""
+
     COMMANDS=("mycommand -la")
     bash_func(){
         local kyrat_home=$(echo "$2" | sed 's/\/bashrc//')

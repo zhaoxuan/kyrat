@@ -3,7 +3,7 @@
 set -e -o pipefail
 
 # PATH needs to be updated since GNU Coreutils is required in OSX environments
-GNUBIN="/usr/local/opt/coreutils/libexec/gnubin"
+GNUBIN="/opt/homebrew/opt/coreutils/libexec/gnubin"
 [[ -d "$GNUBIN" ]] && PATH="$GNUBIN:$PATH"
 
 KYRAT_ROOT="$(readlink -f $(dirname $(readlink -f "$0"))/..)"
